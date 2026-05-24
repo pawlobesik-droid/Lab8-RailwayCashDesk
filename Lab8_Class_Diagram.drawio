@@ -1,0 +1,138 @@
+<mxfile host="app.diagrams.net" modified="2026-05-22T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="lab8-class-diagram" name="Lab8 Class Diagram">
+    <mxGraphModel dx="1464" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cashDesk" value="&lt;b&gt;RailwayCashDesk&lt;/b&gt;&lt;hr/&gt;- List&amp;lt;Train&amp;gt; trains&lt;br/&gt;- List&amp;lt;Booking&amp;gt; bookings&lt;br/&gt;- int nextTrainId&lt;br/&gt;- int nextBookingId&lt;hr/&gt;+ AddTrain(...): Train&lt;br/&gt;+ RemoveTrain(int trainId): void&lt;br/&gt;+ GetTrain(int trainId): Train&lt;br/&gt;+ AddBooking(...): Booking&lt;br/&gt;+ CancelBooking(int bookingId): void&lt;br/&gt;+ ChangeBookingSeat(...): void&lt;br/&gt;+ GetBooking(int bookingId): Booking&lt;br/&gt;+ SearchTrains(string keyword): IEnumerable&amp;lt;Train&amp;gt;&lt;br/&gt;+ SearchBookingsByDate(DateOnly date): IEnumerable&amp;lt;Booking&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="40" width="350" height="355" as="geometry"/>
+        </mxCell>
+        <mxCell id="train" value="&lt;b&gt;Train&lt;/b&gt;&lt;hr/&gt;- List&amp;lt;Wagon&amp;gt; wagons&lt;br/&gt;+ string Number&lt;br/&gt;+ string Name&lt;br/&gt;+ string From&lt;br/&gt;+ string To&lt;br/&gt;+ DateTime DepartureTime&lt;br/&gt;+ IReadOnlyList&amp;lt;Wagon&amp;gt; Wagons&lt;br/&gt;+ bool HasActiveBookings&lt;br/&gt;+ int TotalSeats&lt;br/&gt;+ int ReservedSeats&lt;br/&gt;+ double ReservedPercent&lt;hr/&gt;+ AddWagon(Wagon wagon): void&lt;br/&gt;+ RemoveWagon(int wagonNumber): void&lt;br/&gt;+ GetWagon(int wagonNumber): Wagon&lt;br/&gt;+ Matches(string keyword): bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="50" width="310" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="wagon" value="&lt;b&gt;Wagon&lt;/b&gt;&lt;hr/&gt;- List&amp;lt;Seat&amp;gt; seats&lt;br/&gt;+ int Number&lt;br/&gt;+ SeatClass SeatClass&lt;br/&gt;+ IReadOnlyList&amp;lt;Seat&amp;gt; Seats&lt;br/&gt;+ int SeatCount&lt;br/&gt;+ int ReservedSeats&lt;br/&gt;+ int FreeSeats&lt;br/&gt;+ bool HasReservedSeats&lt;br/&gt;+ double ReservedPercent&lt;hr/&gt;+ GetSeat(int seatNumber): Seat" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="215" width="290" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="seat" value="&lt;b&gt;Seat&lt;/b&gt;&lt;hr/&gt;+ int Number&lt;br/&gt;+ int? BookingId&lt;br/&gt;+ bool IsReserved&lt;hr/&gt;+ Reserve(int bookingId): void&lt;br/&gt;+ Release(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="215" width="220" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="booking" value="&lt;b&gt;Booking&lt;/b&gt;&lt;hr/&gt;+ string PassengerName&lt;br/&gt;+ string PassengerPhone&lt;br/&gt;+ Train Train&lt;br/&gt;+ Wagon Wagon&lt;br/&gt;+ Seat Seat&lt;br/&gt;+ DateOnly BookingDate&lt;br/&gt;+ BookingStatus Status&lt;br/&gt;+ bool IsActive&lt;hr/&gt;+ Cancel(): void&lt;br/&gt;+ ChangePassenger(...): void&lt;br/&gt;+ ChangeSeat(...): void&lt;br/&gt;+ HasDate(DateOnly date): bool&lt;br/&gt;+ Matches(string keyword): bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="520" width="330" height="355" as="geometry"/>
+        </mxCell>
+        <mxCell id="searchable" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;ISearchable&lt;/b&gt;&lt;hr/&gt;+ Matches(string keyword): bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="560" width="260" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="entity" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;Entity&lt;/b&gt;&lt;hr/&gt;+ int Id&lt;br/&gt;# Entity(int id)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="170" y="860" width="190" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="bookingStatus" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;BookingStatus&lt;/b&gt;&lt;hr/&gt;Active&lt;br/&gt;Cancelled" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="635" width="210" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="seatClass" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;SeatClass&lt;/b&gt;&lt;hr/&gt;Platskart&lt;br/&gt;Coupe&lt;br/&gt;Lux&lt;br/&gt;Intercity" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="560" width="220" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="cashTrain" value="manages" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=0;endArrow=none;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="cashDesk" target="train">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cashTrainOne" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="cashTrain">
+          <mxGeometry x="-0.88" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cashTrainMany" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="cashTrain">
+          <mxGeometry x="0.88" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cashBooking" value="manages" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=0;endArrow=none;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="cashDesk" target="booking">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="420"/>
+              <mxPoint x="450" y="610"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cashBookingOne" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="cashBooking">
+          <mxGeometry x="-0.84" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cashBookingMany" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="cashBooking">
+          <mxGeometry x="0.84" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="trainWagon" value="contains" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="train" target="wagon">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="trainWagonOne" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="trainWagon">
+          <mxGeometry x="-0.82" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="trainWagonMany" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="trainWagon">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="wagonSeat" value="contains" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="wagon" target="seat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="wagonSeatOne" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="wagonSeat">
+          <mxGeometry x="-0.82" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="wagonSeatMany" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;" vertex="1" connectable="0" parent="wagonSeat">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="bookingTrain" value="train" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="booking" target="train">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="bookingWagon" value="wagon" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="booking" target="wagon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="655"/>
+              <mxPoint x="930" y="405"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bookingSeat" value="seat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="booking" target="seat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="820"/>
+              <mxPoint x="1410" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bookingStatusUse" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="booking" target="bookingStatus">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="seatClassUse" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;" edge="1" parent="1" source="wagon" target="seatClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="trainEntity" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#000000;" edge="1" parent="1" source="train" target="entity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="465"/>
+              <mxPoint x="600" y="930"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wagonEntity" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#000000;" edge="1" parent="1" source="wagon" target="entity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="545"/>
+              <mxPoint x="1020" y="1015"/>
+              <mxPoint x="390" y="1015"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bookingEntity" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#000000;" edge="1" parent="1" source="booking" target="entity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="890"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="trainSearchable" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=0;strokeColor=#000000;" edge="1" parent="1" source="train" target="searchable">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="470"/>
+              <mxPoint x="520" y="630"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bookingSearchable" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=0;strokeColor=#000000;" edge="1" parent="1" source="booking" target="searchable">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

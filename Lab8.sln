@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab8.Railway", "Lab8.Railway\Lab8.Railway.csproj", "{61F26D22-DC3D-4C66-B142-B67B4D9478DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab8.Demo", "Lab8.Demo\Lab8.Demo.csproj", "{6DFE290B-F914-42A9-85E7-B5F340EA9E49}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {61F26D22-DC3D-4C66-B142-B67B4D9478DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {61F26D22-DC3D-4C66-B142-B67B4D9478DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {61F26D22-DC3D-4C66-B142-B67B4D9478DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {61F26D22-DC3D-4C66-B142-B67B4D9478DF}.Release|Any CPU.Build.0 = Release|Any CPU
+        {6DFE290B-F914-42A9-85E7-B5F340EA9E49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {6DFE290B-F914-42A9-85E7-B5F340EA9E49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {6DFE290B-F914-42A9-85E7-B5F340EA9E49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {6DFE290B-F914-42A9-85E7-B5F340EA9E49}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(SolutionProperties) = preSolution
+        HideSolutionNode = FALSE
+    EndGlobalSection
+EndGlobal
